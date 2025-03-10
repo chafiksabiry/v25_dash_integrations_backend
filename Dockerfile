@@ -13,7 +13,7 @@ COPY . .
 
 # Expose port
 EXPOSE 5009
-ENV MONGODB_URI="mongodb://harx:gcZ62rl8hoME@185.137.122.3:27017/V25integration_backend"
+ENV MONGODB_URI="mongodb://harx:gcZ62rl8hoME@185.137.122.3:27017/V25_CompanySearchWizard"
 
 # Start the app
 CMD ["npm", "start"]
