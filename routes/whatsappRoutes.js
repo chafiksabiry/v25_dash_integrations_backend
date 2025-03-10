@@ -207,10 +207,10 @@ router.post('/webhook', async (req, res) => {
 
     try {
         for (const event of req.body.entry) {
-            const phoneNumberId = event.id;
-            let integration = await WhatsAppIntegration.findOne({ phoneNumberId });
+            const businessId = event.id;
+            let integration = await WhatsAppIntegration.findOne({ businessId });
             if (!integration) {
-                console.log(`⚠️ No user found for phoneNumberId: ${phoneNumberId}`);
+                console.log(`⚠️ No user found for businessId: ${businessId}`);
                 continue;
             }
 
