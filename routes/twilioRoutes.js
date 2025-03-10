@@ -121,7 +121,7 @@ router.get("/twilio-status", async (req, res) => {
         const integration = await TwilioIntegration.findOne({ userId });
 
         if (!integration) {
-            return res.status(404).json({ success: false, message: "Twilio integration not found" });
+          return res.json({ success: true, status: 'pending' });
         }
 
         res.json({ success: true, status: integration.status });
