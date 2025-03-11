@@ -76,13 +76,12 @@ router.post('/disconnect', async (req, res) => {
 // ✅ Reconnect WhatsApp
 router.post('/reconnect', async (req, res) => {
     const { userId, phoneNumber, accessToken } = req.body;
-    if (!userId || !phoneNumber || !accessToken) {
+    if (!userId || !phoneNumber || !accessToken || !phoneNumberId || !businessId) {
         return res.status(400).json({ success: false, error: 'User ID, phone number, and access token are required' });
     }
 
     try {
-        // Appel à la fonction pour récupérer les IDs
-        const { phoneNumberId, businessId } = await getBusinessAndPhoneNumberId(phoneNumber, accessToken);
+        
 
         const integration = await WhatsAppIntegration.findOne({ userId });
         if (!integration) return res.status(404).json({ success: false, error: 'Integration not found. Please setup again.' });
