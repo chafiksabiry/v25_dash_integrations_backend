@@ -75,7 +75,7 @@ router.post('/disconnect', async (req, res) => {
 
 // ✅ Reconnect WhatsApp
 router.post('/reconnect', async (req, res) => {
-    const { userId, phoneNumber, accessToken } = req.body;
+    const { userId, phoneNumber, accessToken, phoneNumberId, businessId } = req.body;
     if (!userId || !phoneNumber || !accessToken || !phoneNumberId || !businessId) {
         return res.status(400).json({ success: false, error: 'User ID, phone number, and access token are required' });
     }
