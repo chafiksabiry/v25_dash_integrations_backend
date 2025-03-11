@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const serviceNowIntegrationSchema = new mongoose.Schema({
@@ -22,4 +22,4 @@ const serviceNowIntegrationSchema = new mongoose.Schema({
     }
 });
 
-module.exports = Integration.discriminator('servicenow', serviceNowIntegrationSchema); */
+module.exports = Integration.discriminator('servicenow', serviceNowIntegrationSchema); 

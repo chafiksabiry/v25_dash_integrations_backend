@@ -1,4 +1,4 @@
-/*const hubspot = require('@hubspot/api-client');
+const hubspot = require('@hubspot/api-client');
 
 const verifyCredentials = async (accessToken) => {
     try {
@@ -142,4 +142,4 @@ module.exports = {
     updateDeal,
     searchDeals,
     getProperties
-}; */
+}; 

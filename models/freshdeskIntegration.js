@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const freshdeskIntegrationSchema = new mongoose.Schema({
@@ -18,4 +18,4 @@ const freshdeskIntegrationSchema = new mongoose.Schema({
     }
 });
 
-module.exports = Integration.discriminator('freshdesk', freshdeskIntegrationSchema); */
+module.exports = Integration.discriminator('freshdesk', freshdeskIntegrationSchema); 

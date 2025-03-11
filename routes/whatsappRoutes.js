@@ -9,7 +9,7 @@ const router = express.Router();
 const receivedMessages = []; // ✅ Define the array globally
 
 // ✅ Setup WhatsApp Integration
-router.post('/setup', async (req, res) => {
+/*router.post('/setup', async (req, res) => {
     const { userId, phoneNumber, accessToken } = req.body;
     if (!userId || !phoneNumber || !accessToken) {
         return res.status(400).json({ success: false, error: 'User ID, phone number, and access token are required' });
@@ -31,8 +31,8 @@ router.post('/setup', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to setup WhatsApp integration' });
     }
 });
+*/
 
-/*
 router.post('/setup', async (req, res) => {
     const { userId, phoneNumber, accessToken, phoneNumberId, businessId } = req.body;
     if (!userId || !phoneNumber || !accessToken || !phoneNumberId || !businessId) {
@@ -55,7 +55,7 @@ router.post('/setup', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to setup WhatsApp integration' });
     }
 });
-*/
+
 // ✅ Disconnect WhatsApp
 router.post('/disconnect', async (req, res) => {
     const { userId } = req.body;
@@ -305,5 +305,40 @@ router.get('/conversations', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to fetch conversations' });
     }
 });
+
+router.get('/conversation', async (req, res) => {
+    let { userId, contact } = req.query;
+
+    if (!userId || !contact) {
+        return res.status(400).json({ success: false, error: 'User ID and contact are required' });
+    }
+
+    // Clean the contact to remove any potential spaces
+    contact = '+' + contact.trim();
+
+    try {
+        // Fetch sent messages (sent by the user to the contact)
+        const sentMessages = await SentMessage.find({ userId, to: contact }).lean();
+        // Mark messages as fromMe
+        const sentMessagesWithFlag = sentMessages.map(msg => ({ ...msg, fromMe: true }));
+
+        // Fetch received messages (received by the user from the contact)
+        const receivedMessages = await ReceivedMessage.find({ userId, from: contact }).lean();
+        // Mark messages as fromContact
+        const receivedMessagesWithFlag = receivedMessages.map(msg => ({ ...msg, fromMe: false }));
+
+        // Combine sent and received messages and sort by timestamp
+        const conversation = [...sentMessagesWithFlag, ...receivedMessagesWithFlag].sort(
+            (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
+        res.json({ success: true, conversation });
+    } catch (error) {
+        console.error('Error fetching conversation:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch conversation' });
+    }
+});
+
+
 
 module.exports = router;

@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const zendeskIntegrationSchema = new mongoose.Schema({
@@ -21,4 +21,4 @@ const zendeskIntegrationSchema = new mongoose.Schema({
     }
 });
 
-module.exports = Integration.discriminator('zendesk', zendeskIntegrationSchema); */
+module.exports = Integration.discriminator('zendesk', zendeskIntegrationSchema); 

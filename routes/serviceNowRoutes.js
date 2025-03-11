@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const ServiceNowIntegration = require('../models/serviceNowIntegration');
 const {
     verifyCredentials,
@@ -432,4 +432,4 @@ router.post('/users/search', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 
