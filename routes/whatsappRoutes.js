@@ -274,33 +274,41 @@ router.get('/messages/sent', async (req, res) => {
     }
 });
 
+// Fonction pour normaliser les numéros de téléphone
+const normalizePhoneNumber = (number) => {
+    return number.startsWith('+') ? number : `+${number}`;
+};
+
 router.get('/conversations', async (req, res) => {
     const { userId } = req.query;
     if (!userId) {
         return res.status(400).json({ success: false, error: 'User ID is required' });
     }
+
     try {
         const sentMessages = await SentMessage.find({ userId }).lean();
-        const receivedMessages = await ReceivedMessage.find({ userId }).lean(); // Assuming you have a model for received messages
+        const receivedMessages = await ReceivedMessage.find({ userId }).lean();
 
         const conversations = {};
 
-        // Group messages by contact (for sent messages)
+        // Normalisation et regroupement des messages envoyés
         sentMessages.forEach(msg => {
-            if (!conversations[msg.to]) conversations[msg.to] = [];
-            conversations[msg.to].push({ ...msg, type: 'sent' });
+            const contact = normalizePhoneNumber(msg.to);
+            if (!conversations[contact]) conversations[contact] = [];
+            conversations[contact].push({ ...msg, type: 'sent' });
         });
 
-        // Group messages by contact (for received messages)
+        // Normalisation et regroupement des messages reçus
         receivedMessages.forEach(msg => {
-            if (!conversations[msg.from]) conversations[msg.from] = [];
-            conversations[msg.from].push({ ...msg, type: 'received' });
+            const contact = normalizePhoneNumber(msg.from);
+            if (!conversations[contact]) conversations[contact] = [];
+            conversations[contact].push({ ...msg, type: 'received' });
         });
 
-        // Convert object to array
+        // Convertir en tableau et trier les messages
         const formattedConversations = Object.keys(conversations).map(contact => ({
             contact,
-            messages: conversations[contact].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)) // Sort by time
+            messages: conversations[contact].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
         }));
 
         res.json({ success: true, conversations: formattedConversations });
@@ -308,6 +316,7 @@ router.get('/conversations', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to fetch conversations' });
     }
 });
+
 
 router.get('/conversation', async (req, res) => {
     let { userId, contact } = req.query;
