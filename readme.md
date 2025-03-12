@@ -42,6 +42,354 @@ Use the built-in continuous integration in GitLab.
 - [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
 - [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
 
+## Integrations
+
+This backend supports multiple integrations with various services. Below is a list of supported integrations and a brief overview of how to set them up.
+
+### Supported Integrations
+
+- **Twilio** - Endpoint: `/api/twilio`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accountSid": "your_account_sid",
+        "authToken": "your_auth_token",
+        "phoneNumber": "your_phone_number"
+      }
+      ```
+
+- **Gmail** - Endpoint: `/api/gmail`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "refreshToken": "your_refresh_token"
+      }
+      ```
+
+- **WhatsApp** - Endpoint: `/api/whatsapp`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "phoneNumber": "your_phone_number",
+        "accessToken": "your_access_token",
+        "phoneNumberId": "your_phone_number_id",
+        "businessId": "your_business_id"
+      }
+      ```
+
+- **Telegram** - Endpoint: `/api/telegram`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "apiToken": "your_api_token",
+        "chatId": "your_chat_id"
+      }
+      ```
+
+- **Instagram** - Endpoint: `/api/instagram`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessToken": "your_access_token",
+        "igUserId": "your_ig_user_id",
+        "businessAccountId": "your_business_account_id"
+      }
+      ```
+
+- **Facebook** - Endpoint: `/api/facebook`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessToken": "your_access_token",
+        "pageId": "your_page_id",
+        "pageAccessToken": "your_page_access_token"
+      }
+      ```
+
+- **Twitter** - Endpoint: `/api/twitter`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "apiKey": "your_api_key",
+        "apiSecretKey": "your_api_secret_key",
+        "accessToken": "your_access_token",
+        "accessTokenSecret": "your_access_token_secret"
+      }
+      ```
+
+- **Zendesk** - Endpoint: `/api/zendesk`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "subdomain": "your_subdomain",
+        "email": "your_email",
+        "apiToken": "your_api_token"
+      }
+      ```
+
+- **Slack** - Endpoint: `/api/slack`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessToken": "your_access_token"
+      }
+      ```
+
+- **ServiceNow** - Endpoint: `/api/servicenow`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "instanceUrl": "your_instance_url",
+        "username": "your_username",
+        "password": "your_password"
+      }
+      ```
+
+- **Salesforce** - Endpoint: `/api/salesforce`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "refreshToken": "your_refresh_token"
+      }
+      ```
+
+- **Freshdesk** - Endpoint: `/api/freshdesk`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "domain": "your_domain",
+        "apiKey": "your_api_key"
+      }
+      ```
+
+- **Azure AD** - Endpoint: `/api/azuread`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "tenantId": "your_tenant_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "redirectUri": "your_redirect_uri"
+      }
+      ```
+
+- **AWS SNS** - Endpoint: `/api/awssns`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessKeyId": "your_access_key_id",
+        "secretAccessKey": "your_secret_access_key",
+        "region": "your_region",
+        "defaultTopicArn": "your_default_topic_arn"
+      }
+      ```
+
+- **OVH** - Endpoint: `/api/ovh`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "applicationKey": "your_application_key",
+        "applicationSecret": "your_application_secret",
+        "consumerKey": "your_consumer_key",
+        "endpoint": "your_endpoint"
+      }
+      ```
+
+- **LiveChat** - Endpoint: `/api/livechat`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "accessToken": "your_access_token",
+        "refreshToken": "your_refresh_token",
+        "accountId": "your_account_id"
+      }
+      ```
+
+- **Intercom** - Endpoint: `/api/intercom`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessToken": "your_access_token",
+        "appId": "your_app_id",
+        "workspaceId": "your_workspace_id"
+      }
+      ```
+
+- **Jira** - Endpoint: `/api/jira`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "host": "your_host",
+        "email": "your_email",
+        "apiToken": "your_api_token",
+        "projectKey": "your_project_key"
+      }
+      ```
+
+- **Google Analytics** - Endpoint: `/api/googleanalytics`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "refreshToken": "your_refresh_token",
+        "viewId": "your_view_id",
+        "isGA4": "your_is_ga4",
+        "measurementId": "your_measurement_id",
+        "apiSecret": "your_api_secret"
+      }
+      ```
+
+- **AWS Connect** - Endpoint: `/api/awsconnect`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessKeyId": "your_access_key_id",
+        "secretAccessKey": "your_secret_access_key",
+        "region": "your_region",
+        "instanceId": "your_instance_id"
+      }
+      ```
+
+- **Mailchimp** - Endpoint: `/api/mailchimp`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "apiKey": "your_api_key",
+        "serverPrefix": "your_server_prefix"
+      }
+      ```
+
+- **SendGrid** - Endpoint: `/api/sendgrid`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "apiKey": "your_api_key"
+      }
+      ```
+
+- **AWS SES** - Endpoint: `/api/awsses`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessKeyId": "your_access_key_id",
+        "secretAccessKey": "your_secret_access_key",
+        "region": "your_region"
+      }
+      ```
+
+- **Outlook** - Endpoint: `/api/outlook`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "refreshToken": "your_refresh_token"
+      }
+      ```
+
+- **Zoom** - Endpoint: `/api/zoom`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "refreshToken": "your_refresh_token"
+      }
+      ```
+
+- **Teams** - Endpoint: `/api/teams`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "accessToken": "your_access_token"
+      }
+      ```
+
+- **RingCentral** - Endpoint: `/api/ringcentral`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "clientId": "your_client_id",
+        "clientSecret": "your_client_secret",
+        "serverUrl": "your_server_url"
+      }
+      ```
+
+- **HubSpot** - Endpoint: `/api/hubspot`
+  - **Setup**: 
+    - **Request Body**:
+      ```json
+      {
+        "userId": "your_user_id",
+        "apiKey": "your_api_key"
+      }
+      ```
+
+### Testing Integrations
+
+To test an integration, send a POST request to the respective endpoint with the required request body. Ensure you have the necessary credentials and configuration values.
+
 ***
 
 # Editing this README

@@ -57,9 +57,10 @@ const routes = {
 
     // Social Media
     facebook: './routes/facebookRoutes.js',
-    twitter: './routes/twitterRoutes.js'
-    // instagram: './routes/instagramRoutes.js' // Commented out until implementation
-};
+    twitter: './routes/twitterRoutes.js',
+    instagram: './routes/instagramRoutes.js'
+}; // ⬅️ Pas de virgule ici !
+
 
 // Load routes dynamically with better error handling
 Object.entries(routes).forEach(([name, path]) => {
