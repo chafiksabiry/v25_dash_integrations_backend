@@ -219,9 +219,12 @@ router.post('/webhook', async (req, res) => {
                     for (const message of change.value.messages) {
                         const text = message?.text?.body;
                         const timestamp = message?.timestamp;
-                        const from = message?.from;
+                        let from = message?.from;
 
                         if (text && timestamp && from) {
+                            // Ensure the phone number starts with "+"
+                            from = from.startsWith("+") ? from : `+${from}`;
+
                             // ✅ Save received message to database
                             await ReceivedMessage.create({
                                 userId,
@@ -241,6 +244,7 @@ router.post('/webhook', async (req, res) => {
         res.sendStatus(500);
     }
 });
+
 
 // ✅ Endpoint for fetching received messages with timestamps
 router.get('/messages', async (req, res) => {
