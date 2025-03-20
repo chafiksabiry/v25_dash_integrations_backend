@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const slackIntegrationSchema = new mongoose.Schema({
@@ -11,4 +11,4 @@ const slackIntegrationSchema = new mongoose.Schema({
     botUserId: { type: String }
 });
 
-module.exports = Integration.discriminator('slack', slackIntegrationSchema); */
+module.exports = Integration.discriminator('slack', slackIntegrationSchema); 

@@ -9,7 +9,7 @@ const router = express.Router();
 const receivedMessages = []; // ✅ Define the array globally
 
 // ✅ Setup WhatsApp Integration
-router.post('/setup', async (req, res) => {
+/*router.post('/setup', async (req, res) => {
     const { userId, phoneNumber, accessToken } = req.body;
     if (!userId || !phoneNumber || !accessToken) {
         return res.status(400).json({ success: false, error: 'User ID, phone number, and access token are required' });
@@ -31,8 +31,8 @@ router.post('/setup', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to setup WhatsApp integration' });
     }
 });
+*/
 
-/*
 router.post('/setup', async (req, res) => {
     const { userId, phoneNumber, accessToken, phoneNumberId, businessId } = req.body;
     if (!userId || !phoneNumber || !accessToken || !phoneNumberId || !businessId) {
@@ -55,7 +55,7 @@ router.post('/setup', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to setup WhatsApp integration' });
     }
 });
-*/
+
 // ✅ Disconnect WhatsApp
 router.post('/disconnect', async (req, res) => {
     const { userId } = req.body;
@@ -75,14 +75,13 @@ router.post('/disconnect', async (req, res) => {
 
 // ✅ Reconnect WhatsApp
 router.post('/reconnect', async (req, res) => {
-    const { userId, phoneNumber, accessToken } = req.body;
-    if (!userId || !phoneNumber || !accessToken) {
+    const { userId, phoneNumber, accessToken, phoneNumberId, businessId } = req.body;
+    if (!userId || !phoneNumber || !accessToken || !phoneNumberId || !businessId) {
         return res.status(400).json({ success: false, error: 'User ID, phone number, and access token are required' });
     }
 
     try {
-        // Appel à la fonction pour récupérer les IDs
-        const { phoneNumberId, businessId } = await getBusinessAndPhoneNumberId(phoneNumber, accessToken);
+        
 
         const integration = await WhatsAppIntegration.findOne({ userId });
         if (!integration) return res.status(404).json({ success: false, error: 'Integration not found. Please setup again.' });
@@ -220,9 +219,12 @@ router.post('/webhook', async (req, res) => {
                     for (const message of change.value.messages) {
                         const text = message?.text?.body;
                         const timestamp = message?.timestamp;
-                        const from = message?.from;
+                        let from = message?.from;
 
                         if (text && timestamp && from) {
+                            // Ensure the phone number starts with "+"
+                            from = from.startsWith("+") ? from : `+${from}`;
+
                             // ✅ Save received message to database
                             await ReceivedMessage.create({
                                 userId,
@@ -242,6 +244,7 @@ router.post('/webhook', async (req, res) => {
         res.sendStatus(500);
     }
 });
+
 
 // ✅ Endpoint for fetching received messages with timestamps
 router.get('/messages', async (req, res) => {
@@ -271,33 +274,41 @@ router.get('/messages/sent', async (req, res) => {
     }
 });
 
+// Fonction pour normaliser les numéros de téléphone
+const normalizePhoneNumber = (number) => {
+    return number.startsWith('+') ? number : `+${number}`;
+};
+
 router.get('/conversations', async (req, res) => {
     const { userId } = req.query;
     if (!userId) {
         return res.status(400).json({ success: false, error: 'User ID is required' });
     }
+
     try {
         const sentMessages = await SentMessage.find({ userId }).lean();
-        const receivedMessages = await ReceivedMessage.find({ userId }).lean(); // Assuming you have a model for received messages
+        const receivedMessages = await ReceivedMessage.find({ userId }).lean();
 
         const conversations = {};
 
-        // Group messages by contact (for sent messages)
+        // Normalisation et regroupement des messages envoyés
         sentMessages.forEach(msg => {
-            if (!conversations[msg.to]) conversations[msg.to] = [];
-            conversations[msg.to].push({ ...msg, type: 'sent' });
+            const contact = normalizePhoneNumber(msg.to);
+            if (!conversations[contact]) conversations[contact] = [];
+            conversations[contact].push({ ...msg, type: 'sent' });
         });
 
-        // Group messages by contact (for received messages)
+        // Normalisation et regroupement des messages reçus
         receivedMessages.forEach(msg => {
-            if (!conversations[msg.from]) conversations[msg.from] = [];
-            conversations[msg.from].push({ ...msg, type: 'received' });
+            const contact = normalizePhoneNumber(msg.from);
+            if (!conversations[contact]) conversations[contact] = [];
+            conversations[contact].push({ ...msg, type: 'received' });
         });
 
-        // Convert object to array
+        // Convertir en tableau et trier les messages
         const formattedConversations = Object.keys(conversations).map(contact => ({
             contact,
-            messages: conversations[contact].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp)) // Sort by time
+            messages: conversations[contact].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))
         }));
 
         res.json({ success: true, conversations: formattedConversations });
@@ -305,5 +316,41 @@ router.get('/conversations', async (req, res) => {
         res.status(500).json({ success: false, error: 'Failed to fetch conversations' });
     }
 });
+
+
+router.get('/conversation', async (req, res) => {
+    let { userId, contact } = req.query;
+
+    if (!userId || !contact) {
+        return res.status(400).json({ success: false, error: 'User ID and contact are required' });
+    }
+
+    // Clean the contact to remove any potential spaces
+    contact = '+' + contact.trim();
+
+    try {
+        // Fetch sent messages (sent by the user to the contact)
+        const sentMessages = await SentMessage.find({ userId, to: contact }).lean();
+        // Mark messages as fromMe
+        const sentMessagesWithFlag = sentMessages.map(msg => ({ ...msg, fromMe: true }));
+
+        // Fetch received messages (received by the user from the contact)
+        const receivedMessages = await ReceivedMessage.find({ userId, from: contact }).lean();
+        // Mark messages as fromContact
+        const receivedMessagesWithFlag = receivedMessages.map(msg => ({ ...msg, fromMe: false }));
+
+        // Combine sent and received messages and sort by timestamp
+        const conversation = [...sentMessagesWithFlag, ...receivedMessagesWithFlag].sort(
+            (a, b) => new Date(a.timestamp) - new Date(b.timestamp)
+        );
+
+        res.json({ success: true, conversation });
+    } catch (error) {
+        console.error('Error fetching conversation:', error);
+        res.status(500).json({ success: false, error: 'Failed to fetch conversation' });
+    }
+});
+
+
 
 module.exports = router;

@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const FreshdeskIntegration = require('../models/freshdeskIntegration');
 const {
     verifyCredentials,
@@ -390,4 +390,4 @@ router.post('/contacts/search', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 

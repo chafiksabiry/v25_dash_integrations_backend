@@ -1,4 +1,4 @@
-/*const jsforce = require('jsforce');
+const jsforce = require('jsforce');
 
 const verifyCredentials = async (instanceUrl, accessToken) => {
     try {
@@ -114,4 +114,4 @@ module.exports = {
     queryRecords,
     updateRecord,
     describeObject
-}; */
+}; 

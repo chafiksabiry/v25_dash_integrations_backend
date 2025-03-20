@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const ZendeskIntegration = require('../models/zendeskIntegration');
 const {
     verifyCredentials,
@@ -428,4 +428,4 @@ router.post('/users/search', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 

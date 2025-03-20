@@ -1,4 +1,4 @@
-/*const { WebClient } = require('@slack/web-api');
+const { WebClient } = require('@slack/web-api');
 
 const sendSlackMessage = async (channelId, text, token) => {
     try {
@@ -47,4 +47,4 @@ module.exports = {
     sendSlackMessage,
     verifySlackCredentials,
     listChannels
-}; */
+}; 

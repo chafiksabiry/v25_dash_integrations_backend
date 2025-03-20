@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const hubspotIntegrationSchema = new mongoose.Schema({
@@ -20,4 +20,4 @@ const hubspotIntegrationSchema = new mongoose.Schema({
     }
 });
 
-module.exports = Integration.discriminator('hubspot', hubspotIntegrationSchema); */
+module.exports = Integration.discriminator('hubspot', hubspotIntegrationSchema); 

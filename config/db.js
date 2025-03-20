@@ -2,23 +2,61 @@ const mongoose = require('mongoose');
 
 const connectDB = async () => {
     try {
-        // Log the MongoDB URI to debug (remove in production)
-        console.log('Attempting to connect to MongoDB with URI:', process.env.MONGODB_URI);
+        const mongoUri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/integration_backend';
+        console.log('Attempting to connect to MongoDB with URI:', mongoUri);
         
-        if (!process.env.MONGODB_URI) {
-            throw new Error('MONGODB_URI environment variable is not defined');
-        }
+        const options = {
+            serverSelectionTimeoutMS: 10000, // Timeout after 10s
+            socketTimeoutMS: 45000, // Close sockets after 45s of inactivity
+            family: 4, // Use IPv4, skip trying IPv6
+            connectTimeoutMS: 10000,
+            heartbeatFrequencyMS: 2000,
+            retryWrites: true,
+            w: 'majority'
+        };
 
-        await mongoose.connect(process.env.MONGODB_URI, {
-            useNewUrlParser: true,
-            useUnifiedTopology: true
+        // Add connection event listeners
+        mongoose.connection.on('connected', () => {
+            console.log('✅ Mongoose connected to MongoDB');
         });
-        
-        console.log("✅ Connected to MongoDB successfully");
+
+        mongoose.connection.on('error', (err) => {
+            console.error('❌ Mongoose connection error:', err);
+        });
+
+        mongoose.connection.on('disconnected', () => {
+            console.log('⚠️ Mongoose disconnected');
+        });
+
+        // Connect with retry logic
+        let retries = 3;
+        while (retries > 0) {
+            try {
+                await mongoose.connect(mongoUri, options);
+                console.log("✅ Connected to MongoDB successfully");
+                return true;
+            } catch (error) {
+                retries--;
+                if (retries === 0) {
+                    throw error;
+                }
+                console.log(`⚠️ Connection failed, retrying... (${retries} attempts left)`);
+                await new Promise(resolve => setTimeout(resolve, 2000)); // Wait 2s before retrying
+            }
+        }
     } catch (error) {
         console.error("❌ MongoDB Connection Error:", error.message);
         console.error("Stack trace:", error.stack);
-        process.exit(1); // Exit process with failure
+        
+        // Additional debugging information
+        console.error("Connection Details:", {
+            host: mongoose.connection.host,
+            port: mongoose.connection.port,
+            name: mongoose.connection.name,
+            readyState: mongoose.connection.readyState
+        });
+        
+        return false;
     }
 };
 

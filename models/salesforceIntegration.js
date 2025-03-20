@@ -1,4 +1,4 @@
-/*const mongoose = require('mongoose');
+const mongoose = require('mongoose');
 const Integration = require('./integration_base');
 
 const salesforceIntegrationSchema = new mongoose.Schema({
@@ -16,4 +16,4 @@ const salesforceIntegrationSchema = new mongoose.Schema({
     }
 });
 
-module.exports = Integration.discriminator('salesforce', salesforceIntegrationSchema); */
+module.exports = Integration.discriminator('salesforce', salesforceIntegrationSchema); 

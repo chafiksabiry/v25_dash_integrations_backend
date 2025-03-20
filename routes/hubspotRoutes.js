@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const HubspotIntegration = require('../models/hubspotIntegration');
 const { 
     verifyCredentials, 
@@ -396,4 +396,4 @@ router.get('/properties/:objectType', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 

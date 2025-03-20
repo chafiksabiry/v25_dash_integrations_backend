@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const SalesforceIntegration = require('../models/salesforceIntegration');
 const { 
     verifyCredentials, 
@@ -322,4 +322,4 @@ router.get('/describe/:objectName', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 

@@ -1,4 +1,4 @@
-/*const express = require('express');
+const express = require('express');
 const SlackIntegration = require('../models/slackIntegration');
 const { sendSlackMessage, verifySlackCredentials, listChannels } = require('../services/slackService');
 
@@ -233,4 +233,4 @@ router.get('/channels', async (req, res) => {
     }
 });
 
-module.exports = router; */
+module.exports = router; 

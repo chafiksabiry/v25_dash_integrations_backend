@@ -1,4 +1,4 @@
-/*const axios = require('axios');
+const axios = require('axios');
 
 const verifyCredentials = async (subdomain, email, apiToken) => {
     try {
@@ -174,4 +174,4 @@ module.exports = {
     createUser,
     updateUser,
     searchUsers
-}; */
+}; 
